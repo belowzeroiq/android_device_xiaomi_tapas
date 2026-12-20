@@ -16,6 +16,9 @@ $(call inherit-product, vendor/clover/config/common_full_phone.mk)
 CLOVER_MAINTAINER := Belowzeroiq
 WITH_GMS := true
 
+# Include our private certificate
+-include vendor/lineage-priv/keys/keys.mk
+
 PRODUCT_NAME := clover_tapas
 PRODUCT_DEVICE := tapas
 PRODUCT_MANUFACTURER := Xiaomi

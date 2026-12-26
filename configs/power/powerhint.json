@@ -31,7 +31,7 @@
     },
     {
       "Name": "CPULittleClusterUpRateLimit",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/schedutilmium/up_rate_limit_us",
       "Values": [
         "500",
         "2000"
@@ -40,7 +40,7 @@
     },
     {
       "Name": "CPULittleClusterDownRateLimit",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/schedutilmium/down_rate_limit_us",
       "Values": [
         "20000",
         "2000"
@@ -82,7 +82,7 @@
     },
     {
       "Name": "CPUBigClusterUpRateLimit",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy4/walt/up_rate_limit_us",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy4/schedutilmium/up_rate_limit_us",
       "Values": [
         "500",
         "2000"
@@ -91,7 +91,7 @@
     },
     {
       "Name": "CPUBigClusterDownRateLimit",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy4/walt/down_rate_limit_us",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy4/schedutilmium/down_rate_limit_us",
       "Values": [
         "10000",
         "5000",
@@ -133,56 +133,6 @@
         "50"
       ],
       "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "SchedBusyHystNs",
-      "Path": "/proc/sys/walt/sched_busy_hyst_ns",
-      "Values": [
-        "99000000",
-        "3000000",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "SchedBusyHystEnableCPUs",
-      "Path": "/proc/sys/walt/sched_busy_hysteresis_enable_cpus",
-      "Values": [
-        "255",
-        "15",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "SchedMinTaskUtilForBoost",
-      "Path": "/proc/sys/walt/sched_min_task_util_for_boost",
-      "Values": [
-        "0",
-        "25",
-        "35",
-        "51"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "SchedMinTaskUtilForColoc",
-      "Path": "/proc/sys/walt/sched_min_task_util_for_colocation",
-      "Values": [
-        "0",
-        "35"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "SchedMinTaskUtilForUclamp",
-      "Path": "/proc/sys/walt/sched_min_task_util_for_uclamp",
-      "Values": [
-        "0",
-        "35",
-        "40"
-      ],
       "ResetOnInit": true
     },
     {
@@ -400,36 +350,6 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "SchedBusyHystNs",
-      "Duration": 0,
-      "Value": "99000000"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "SchedBusyHystEnableCPUs",
-      "Duration": 0,
-      "Value": "255"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "SchedMinTaskUtilForBoost",
-      "Duration": 0,
-      "Value": "35"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "SchedMinTaskUtilForColoc",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "INTERACTION",
-      "Node": "SchedMinTaskUtilForUclamp",
-      "Duration": 0,
-      "Value": "40"
-    },
-    {
-      "PowerHint": "INTERACTION",
       "Node": "CPUBWHystTriggerCount",
       "Duration": 0,
       "Value": "0"
@@ -475,18 +395,6 @@
       "Node": "CPUBigClusterDownRateLimit",
       "Duration": 0,
       "Value": "10000"
-    },
-    {
-      "PowerHint": "INTERACTIVE",
-      "Node": "SchedBusyHystNs",
-      "Duration": 0,
-      "Value": "3000000"
-    },
-    {
-      "PowerHint": "INTERACTIVE",
-      "Node": "SchedBusyHystEnableCPUs",
-      "Duration": 0,
-      "Value": "15"
     },
     {
       "PowerHint": "LAUNCH",
@@ -547,24 +455,6 @@
       "Node": "GPUIdleTimer",
       "Duration": 3000,
       "Value": "10000"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "SchedMinTaskUtilForBoost",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "SchedMinTaskUtilForColoc",
-      "Duration": 0,
-      "Value": "0"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "SchedMinTaskUtilForUclamp",
-      "Duration": 0,
-      "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
@@ -669,16 +559,14 @@
       "PID_I_Low": -120,
       "PID_Do": 500.0,
       "PID_Du": 0.0,
-      "SamplingWindowP": 1,
-      "SamplingWindowI": 0,
-      "SamplingWindowD": 1,
+      "SamplingWindow_P": 1,
+      "SamplingWindow_I": 0,
+      "SamplingWindow_D": 1,
       "UclampMin_On": true,
       "UclampMin_Init": 100,
       "UclampMin_High": 384,
       "UclampMin_Low": 2,
       "ReportingRateLimitNs": 166666660,
-      "EarlyBoost_On": false,
-      "EarlyBoost_TimeFactor": 0.8,
       "TargetTimeFactor": 1.0,
       "StaleTimeFactor": 10.0
     }

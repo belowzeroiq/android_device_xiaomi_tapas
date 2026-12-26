@@ -77,3 +77,7 @@ persist.log.tag.minksocket=S
 
 # Bluetooth
 persist.vendor.bt.a2dp.aac_whitelist=false
+
+ro.product.marketname=Redmi Note 12
+ro.infinity.soc=Snapdragon 685
+ro.infinity.camera=50MP + 8MP + 2MP
